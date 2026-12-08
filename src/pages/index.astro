@@ -14,6 +14,7 @@ const legend = (Object.keys(MARKS) as (keyof typeof MARKS)[]).filter((m) => m !=
       {legend.map((m) => <li><Mark mark={m} /><span>{MARKS[m]}</span></li>)}
     </ul>
   </section>
+  {posts.length === 0 && <p>まだ記事はありません。</p>}
   <ol class="posts">
     {posts.map(({ id, data }) => (
       <li>
