@@ -1,1 +1,4 @@
-{"version":"0.0.1","configurations":[{"name":"blog","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--port","4321"],"port":4321}]}
+{"version":"0.0.1","configurations":[
+{"name":"blog","runtimeExecutable":"npm","runtimeArgs":["run","dev","--","--port","4321"],"port":4321},
+{"name":"wiki","runtimeExecutable":"npm","runtimeArgs":["--prefix","wiki","run","dev"],"port":8787}
+]}
