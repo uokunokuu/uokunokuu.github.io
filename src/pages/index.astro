@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import { SITE, MARKS, formatDate } from '../site';
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const legend = (Object.keys(MARKS) as (keyof typeof MARKS)[]).filter((m) => m !== '未');
+---
+<Base>
+  <section class="intro">
+    <h1>AIに何を頼んで、<br />どうだったか。</h1>
+    <ul class="legend" aria-label="評価の見方">
+      {legend.map((m) => <li><Mark mark={m} /><span>{MARKS[m]}</span></li>)}
+    </ul>
+  </section>
+  <ol class="posts">
+    {posts.map(({ id, data }) => (
+      <li>
+        <a href={`/posts/${id}/`}>
+          <Mark mark={data.mark} />
+          <div>
+            <h2>{data.title}</h2>
+            <p>{data.task}</p>
+            <p class="meta"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time><span>{data.ai}</span></p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Base>

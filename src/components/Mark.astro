@@ -1,0 +1,12 @@
+---
+import { MARKS } from '../site';
+interface Props { mark: keyof typeof MARKS }
+const { mark } = Astro.props;
+---
+<svg class:list={['mark', { pending: mark === '未' }]} viewBox="0 0 48 48" role="img" aria-label={`評価：${MARKS[mark]}`}>
+  {mark === '◎' && <><circle cx="24" cy="24" r="19" /><circle cx="24" cy="24" r="10" /></>}
+  {mark === '○' && <circle cx="24" cy="24" r="18" />}
+  {mark === '△' && <path d="M24 7 43 40H5Z" />}
+  {mark === '×' && <path d="m9 9 30 30M39 9 9 39" />}
+  {mark === '未' && <circle cx="24" cy="24" r="18" stroke-dasharray="3 6.42" />}
+</svg>

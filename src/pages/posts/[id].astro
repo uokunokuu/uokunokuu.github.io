@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Mark from '../../components/Mark.astro';
+import { MARKS, formatDate } from '../../site';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, date, ai, task, mark } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={task}>
+  <article>
+    <header class="post-head">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <h1>{title}</h1>
+      <dl>
+        <div><dt>頼んだこと</dt><dd>{task}</dd></div>
+        <div><dt>使ったAI</dt><dd>{ai}</dd></div>
+        <div><dt>評価</dt><dd class="verdict"><Mark mark={mark} />{MARKS[mark]}</dd></div>
+      </dl>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="back"><a href="/">記事一覧へ</a></p>
+  </article>
+</Base>
