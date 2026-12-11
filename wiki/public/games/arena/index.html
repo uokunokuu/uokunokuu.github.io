@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141a3f">
+<title>ぶっとびアリーナ | AI使用記</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="game.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<canvas id="screen" aria-label="ゲーム画面"></canvas>
+
+<div id="controls" hidden>
+  <div id="stick-zone" aria-hidden="true"><div id="stick-base"><div id="stick-knob"></div></div></div>
+  <button class="pad" data-key="guard" id="b-guard">ガード</button>
+  <button class="pad" data-key="special" id="b-special">必殺</button>
+  <button class="pad" data-key="jump" id="b-jump">ジャンプ</button>
+  <button class="pad" data-key="attack" id="b-attack">攻撃</button>
+</div>
+<div id="play-bar" hidden>
+  <button id="pause-btn" aria-label="一時停止">Ⅱ</button>
+</div>
+
+<section id="menu" class="overlay">
+  <div class="panel">
+    <p class="back"><a href="/games">← ゲーム一覧</a></p>
+    <h1>ぶっとびアリーナ</h1>
+    <p class="tagline">攻撃でダメージをためて、相手を場外へ吹っ飛ばせ！</p>
+
+    <div class="row" role="radiogroup" aria-label="あそびかた">
+      <button class="seg" data-mode="solo" aria-pressed="true">CPUとたたかう</button>
+      <button class="seg" data-mode="duo" aria-pressed="false">ふたりで（キーボード）</button>
+    </div>
+
+    <h2 id="pick-1-label">1P のキャラ</h2>
+    <div class="cards" id="pick-1"></div>
+    <div id="p2-wrap" hidden>
+      <h2>2P のキャラ</h2>
+      <div class="cards" id="pick-2"></div>
+    </div>
+
+    <div class="options">
+      <label>CPUの数 <select id="cpus"></select></label>
+      <label>CPUの強さ <select id="level"><option value="0">よわい</option><option value="1" selected>ふつう</option><option value="2">つよい</option></select></label>
+      <label>ストック <select id="stocks"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+      <label class="check"><input type="checkbox" id="sound" checked> 音を出す</label>
+    </div>
+
+    <button id="start" class="start">たたかう！</button>
+
+    <details class="help">
+      <summary>操作のしかた</summary>
+      <div class="help-grid">
+        <div><h3>iPad・タッチ</h3><ul><li>左側をなぞって移動。上にはじくとジャンプ</li><li>右側のボタンで攻撃・必殺・ジャンプ・ガード</li><li>上に倒しながら攻撃：上攻撃 / 必殺：上へ大ジャンプ（復帰ワザ）</li></ul></div>
+        <div><h3>キーボード（ひとり）</h3><ul><li>移動：矢印 または WASD（上でジャンプ）</li><li>攻撃 J・Z ／ 必殺 K・X ／ ガード L・C</li></ul></div>
+        <div><h3>キーボード（ふたり）</h3><ul><li>1P：WASD ＋ 攻撃 F・必殺 G・ガード H</li><li>2P：矢印 ＋ 攻撃 M・必殺 ,・ガード .</li></ul></div>
+        <div><h3>ルール</h3><ul><li>ダメージ％が高いほど遠くへ吹っ飛ぶ</li><li>画面の外まで飛ばされるとストックが1つ減る</li><li>空中でガード：すり抜け回避</li></ul></div>
+      </div>
+    </details>
+    <p class="note">キャラクターは、有名なアニメの技の雰囲気を参考にした、このゲームのオリジナルです。このゲームはAI（Claude Code）が作りました。</p>
+  </div>
+</section>
+
+<section id="paused" class="overlay" hidden>
+  <div class="panel small">
+    <h2>一時停止</h2>
+    <button id="resume" class="start">つづける</button>
+    <button id="quit" class="ghost">やめてメニューへ</button>
+  </div>
+</section>
+
+<section id="result" class="overlay" hidden>
+  <div class="panel small">
+    <h2 id="result-title">けっか</h2>
+    <ol id="ranking"></ol>
+    <button id="again" class="start">もう一度</button>
+    <button id="to-menu" class="ghost">キャラを選びなおす</button>
+  </div>
+</section>
+
+<div id="rotate"><p>iPadを横向きにしてください</p></div>
+</body>
+</html>

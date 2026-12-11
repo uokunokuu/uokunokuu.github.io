@@ -77,7 +77,7 @@ export function page({ title, user, body }) {
 <title>${esc(full)}</title>
 <link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head><body>
-<header class="site"><a class="name" href="/">AI使用記</a><nav><a href="/about">書き方とルール</a>${
+<header class="site"><a class="name" href="/">AI使用記</a><nav><a href="/games">ゲーム</a><a href="/about">書き方とルール</a>${
     user
       ? `${user.is_admin ? '<a href="/admin">管理</a>' : ''}<span>${esc(user.name)}</span>`
       : '<a href="/join">ユーザー名を登録</a>'

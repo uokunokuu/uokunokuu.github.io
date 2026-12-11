@@ -63,6 +63,7 @@ async function route(ctx) {
   let m;
   if (p === '/' && !post) return home(ctx);
   if (p === '/about' && !post) return about(ctx);
+  if (p === '/games' && !post) return games(ctx);
   if (p === '/join') return join(ctx, post);
   if (p === '/new') return edit(ctx, null, post);
   if (p === '/admin') return admin(ctx, post);
@@ -269,3 +270,12 @@ async function byTitle(ctx, raw) {
   const a = await ctx.env.DB.prepare('SELECT article_id FROM articles WHERE title = ? ORDER BY id DESC').bind(title).first();
   return go(a ? `/a/${a.article_id}` : `/new?title=${encodeURIComponent(title)}`);
 }
+
+const GAMES = [
+  { href: '/games/arena/', title: 'ぶっとびアリーナ', kind: '対戦アクション', who: '1〜2人（CPUと最大4人）', device: 'iPad・パソコン', made: 'Claude Code', text: '攻撃でダメージをためて、相手を場外へ吹っ飛ばす対戦ゲーム。気弾、のびる腕、オーラの拳、二刀流の4人から選べます。' },
+];
+
+const games = (ctx) => html(ctx, 'ゲーム', `<section class="intro"><h1>ゲーム</h1>
+<p class="lead">AIに作ってもらったゲームを遊べる場所です。</p></section>
+<ol class="posts">${GAMES.map((g) => `<li><a href="${g.href}"><span class="game-mark" aria-hidden="true">▶</span><div><h2>${esc(g.title)}</h2><p>${esc(g.text)}</p>
+<p class="meta"><span>${esc(g.kind)}</span><span>${esc(g.who)}</span><span>${esc(g.device)}</span><span>作ったAI：${esc(g.made)}</span></p></div></a></li>`).join('')}</ol>`);
