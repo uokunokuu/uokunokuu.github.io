@@ -3,7 +3,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./public" },
-  "d1_databases": [{ "binding": "DB", "database_name": "ai-shiyoki", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "ai-shiyoki", "database_id": "9429a128-ba61-4574-9469-ba5d74956cbf", "migrations_dir": "migrations" }],
   // 学校は全員が同じIPになることがあるので、登録の制限はゆるめ
   "ratelimits": [
     { "name": "JOIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
